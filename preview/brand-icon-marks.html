@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8"><title>F-Icon · secondary mark</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:flex; gap:24px; align-items:flex-end; margin-top:14px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:10px; }
+
+  .stage {
+    width: 200px; height: 200px; border-radius: 14px;
+    display:flex; align-items:center; justify-content:center;
+    box-sizing: border-box;
+  }
+  .stage img { width: 152px; height: 152px; display:block; }
+  .stage--white     { background:#FFFFFF; border:1px solid #D1D3D4; }
+  .stage--wash      { background:#F4F4F5; border:1px solid #D1D3D4; }
+  .stage--dark      { background:#414042; }
+  .stage--mediumgray{ background:#FFFFFF; border:1px solid #D1D3D4; }
+
+  .label {
+    font-family: var(--font-body); font-size:11px; color:#414042;
+    letter-spacing:0.06em; text-transform:uppercase; font-weight:500;
+  }
+  .label small {
+    display:block; font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:10px; color:#939598; letter-spacing:0; text-transform:none;
+    margin-top:2px;
+  }
+
+  /* Scale ladder — brand-defined sizes */
+  .ladder {
+    display:flex; gap:18px; align-items:flex-end;
+    margin-top:22px; padding-top:18px; border-top:1px solid #D1D3D4;
+    flex-wrap:wrap;
+  }
+  .tile {
+    background:#FFFFFF; border:1px solid #D1D3D4; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .tile img { display:block; }
+  .tile.brand-size { border-color:#C1272D; box-shadow: 0 0 0 1px #C1272D inset; }
+
+  .t-100 { width:116px; height:116px; } .t-100 img { width:100px; height:100px; }
+  .t-200 { width:216px; height:216px; } .t-200 img { width:200px; height:200px; }
+  .t-400 { width:420px; height:420px; } .t-400 img { width:400px; height:400px; }
+
+  .tile-meta {
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:10px; color:#939598; margin-top:6px; text-align:center;
+  }
+  .tile-meta.brand { color:#C1272D; font-weight:600; }
+
+  .group-label {
+    font-family: var(--font-body); font-size:11px; color:#939598;
+    letter-spacing:0.06em; text-transform:uppercase; font-weight:500;
+    margin: 22px 0 -2px;
+  }
+
+  .standard-row {
+    display:flex; gap:24px; align-items:flex-end; margin-top:14px;
+    padding: 18px; background:#F4F4F5; border-radius:10px;
+  }
+  .standard-tile {
+    background:#FFFFFF; border:1px solid #D1D3D4; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .standard-tile.s-100 { width:120px; height:120px; }
+  .standard-tile.s-100 img { width:100px; height:100px; }
+  .standard-tile.s-400 { width:420px; height:420px; }
+  .standard-tile.s-400 img { width:400px; height:400px; }
+
+  .meta {
+    margin-top:20px; font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:11px; color:var(--fg-muted); line-height:1.7;
+  }
+  .meta b { color:#414042; font-weight:600; }
+  .meta .quote {
+    font-family: var(--font-body); font-size:12px; line-height:1.5;
+    background:#FFFFFF; border-left:2px solid #C1272D; padding:10px 14px;
+    margin: 10px 0 14px; color:#414042;
+  }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label">Secondary mark · F-Icon</div>
+
+  <div class="meta" style="margin-top:8px;">
+    <div class="quote">
+      The secondary icon is a standalone visual extension of the brand. Use it in a <b>limited capacity</b> — small spaces where the primary mark is not legible, or branded merchandise that limits space for the primary logo. Standard digital sizes: <b>100 px</b> and <b>400 px</b> for social media profiles. Minimum digital size: <b>100 px</b>; below that the concentric-ring detail cannot resolve and the primary horizontal logo should be used instead.
+    </div>
+  </div>
+
+  <!-- Color treatments using actual brand SVG files -->
+  <div class="row">
+    <div class="col">
+      <div class="stage stage--white">
+        <img src="../mp1hca89-F-Icon-red.svg" alt="F-Icon red on white">
+      </div>
+      <div class="label">Red on white <small>F-Icon-red.svg</small></div>
+    </div>
+
+    <div class="col">
+      <div class="stage stage--dark">
+        <img src="../mp1hca8c-F-Icon-white.svg" alt="F-Icon white on dark gray">
+      </div>
+      <div class="label">White on dark <small>F-Icon-white.svg</small></div>
+    </div>
+
+    <div class="col">
+      <div class="stage stage--white">
+        <img src="../mp1hca88-F-Icon-black.svg" alt="F-Icon black on white">
+      </div>
+      <div class="label">Black on white <small>F-Icon-black.svg</small></div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:18px;">
+    <div class="col">
+      <div class="stage stage--white">
+        <img src="../mp1hca88-F-Icon-dark-gray.svg" alt="F-Icon dark gray on white">
+      </div>
+      <div class="label">Dark gray on white <small>F-Icon-dark-gray.svg</small></div>
+    </div>
+
+    <div class="col">
+      <div class="stage stage--white">
+        <img src="../mp1hca88-F-Icon-medium-gray.svg" alt="F-Icon medium gray on white">
+      </div>
+      <div class="label">Medium gray on white <small>F-Icon-medium-gray.svg</small></div>
+    </div>
+
+    <div class="col">
+      <div class="stage stage--dark">
+        <img src="../mp1hca88-F-Icon-light-gray.svg" alt="F-Icon light gray on dark">
+      </div>
+      <div class="label">Light gray on dark <small>F-Icon-light-gray.svg</small></div>
+    </div>
+  </div>
+
+  <!-- Brand-defined standard sizes -->
+  <div class="group-label">Brand standard sizes · social media profiles</div>
+  <div class="standard-row">
+    <div class="col">
+      <div class="standard-tile s-100">
+        <img src="../mp1hca89-F-Icon-red.svg" alt="F-Icon at 100 px">
+      </div>
+      <div class="tile-meta brand">100 px</div>
+    </div>
+    <div class="col">
+      <div class="standard-tile s-400">
+        <img src="../mp1hca89-F-Icon-red.svg" alt="F-Icon at 400 px">
+      </div>
+      <div class="tile-meta brand">400 px</div>
+    </div>
+  </div>
+
+  <!-- Scale ladder showing acceptable digital range -->
+  <div class="group-label">Scale reference · acceptable range</div>
+  <div class="ladder">
+    <div class="col">
+      <div class="tile brand-size t-100"><img src="../mp1hca89-F-Icon-red.svg" alt="100 px"></div>
+      <div class="tile-meta brand">100 px<br>minimum</div>
+    </div>
+    <div class="col">
+      <div class="tile t-200"><img src="../mp1hca89-F-Icon-red.svg" alt="200 px"></div>
+      <div class="tile-meta">200 px</div>
+    </div>
+    <div class="col">
+      <div class="tile brand-size t-400"><img src="../mp1hca89-F-Icon-red.svg" alt="400 px"></div>
+      <div class="tile-meta brand">400 px<br>standard</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <b>Source files:</b> brand-supplied SVG, viewBox 0 0 1000 1000, scales without loss<br>
+    <b>Acceptable range:</b> 100 px minimum · 100 / 400 px social standards · no upper limit<br>
+    <b>Below 100 px:</b> the triple concentric-ring detail cannot resolve cleanly — use the primary horizontal logo instead<br>
+    <b>Never:</b> recolor outside the six supplied SVGs · scale non-uniformly · rotate · add effects
+  </div>
+</div>
+</body></html>

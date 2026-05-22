@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Card</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .outer { padding: 10px; }
+  .demo-card {
+    width: 300px; background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius-md); overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-body);
+    transition: box-shadow var(--dur-med) var(--ease-out),
+                border-color var(--dur-med) var(--ease-out);
+  }
+  .demo-card__img {
+    height: 140px; background: linear-gradient(135deg, var(--fusion-light-gray), var(--fusion-gray));
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-heading); color: #fff;
+    letter-spacing: var(--tracking-label); font-size:12px;
+  }
+  .demo-card__body { padding: 18px 20px 22px; }
+  .demo-card__eyebrow {
+    font-size:11px; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--fg-subtle); font-weight: 500;
+  }
+  .demo-card__title {
+    font-family: var(--font-heading); font-weight:700;
+    font-size:20px; letter-spacing: var(--tracking-heading); margin: 6px 0 8px; color: var(--fg);
+  }
+  .demo-card__body p { font-size:13px; line-height: var(--lh-body); color: var(--fg-muted); margin:0; }
+
+  .row { display:flex; gap:22px; align-items:flex-start; padding: 4px; }
+  .hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+  .focus { box-shadow: 0 0 0 3px rgba(193,39,45,0.30); border-color: var(--accent); }
+  .state-tag {
+    font-family: ui-monospace,"SF Mono",Menlo,monospace; font-size:10px;
+    color: var(--fg-subtle); margin-top: 6px; text-align:center;
+  }
+  .state-col { display:flex; flex-direction:column; }
+</style>
+</head><body>
+<div class="card outer">
+  <div class="card-label" style="margin:18px 0 12px 22px;">Card · rest / hover / focus</div>
+  <div class="row" style="padding: 4px 22px 22px;">
+    <div class="state-col">
+      <div class="demo-card">
+        <div class="demo-card__img">IMAGERY</div>
+        <div class="demo-card__body">
+          <div class="demo-card__eyebrow">Home theater</div>
+          <div class="demo-card__title">Mountain Retreat</div>
+          <p>A dedicated theater for a family of five, Asheville, NC.</p>
+        </div>
+      </div>
+      <div class="state-tag">Rest</div>
+    </div>
+    <div class="state-col">
+      <div class="demo-card hover">
+        <div class="demo-card__img">IMAGERY</div>
+        <div class="demo-card__body">
+          <div class="demo-card__eyebrow">Commercial</div>
+          <div class="demo-card__title">Greenville Office</div>
+          <p>Boardroom AV and lighting, downtown Greenville.</p>
+        </div>
+      </div>
+      <div class="state-tag">Hover</div>
+    </div>
+  </div>
+</div>
+</body></html>

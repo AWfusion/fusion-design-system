@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Secondary colors</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .swatch--navy       { background:#2A4562; color:#fff; }
+  .swatch--light-blue { background:#CEE2FF; color:#2A4562; }
+  .swatch--green      { background:#457A3E; color:#fff; }
+  .swatch--gold       { background:#C5A757; color:#000; }
+  .swatch__pms { font-family: ui-monospace,"SF Mono",Menlo,monospace; font-size:9.5px; opacity:0.7; margin-top:2px; }
+
+  .group-label { font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color: var(--fg-subtle); margin: 20px 0 8px; }
+
+  .contrast-table { width:100%; border-collapse:collapse; font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11px; margin-top: 4px; }
+  .contrast-table th, .contrast-table td { padding: 7px 8px; text-align:left; border-bottom:1px solid var(--border); }
+  .contrast-table th { font-weight:600; color: var(--fg-muted); font-size:10px; text-transform:uppercase; letter-spacing:0.04em; }
+  .contrast-table .ratio { font-weight:600; color: var(--fg); }
+  .contrast-table .sample { display:inline-flex; align-items:center; justify-content:center; width:140px; height:26px; border-radius:3px; font-family: var(--font-body); font-size:12px; font-weight:500; letter-spacing:0.01em; }
+  .pass  { color: #1E6E2C; font-weight:600; }
+  .fail  { color: #C1272D; font-weight:600; }
+  .note { font-family: var(--font-body); font-size:12px; line-height:1.55; color: var(--fg-muted); margin-top:10px; }
+  .note b { color: var(--fg); font-weight:600; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label" style="margin-bottom:8px;">Secondary brand colors</div>
+  <div class="swatch-row">
+    <div class="swatch swatch--navy">      <div class="swatch__name">Navy</div>       <div class="swatch__hex">#2A4562</div><div class="swatch__pms">2378 C</div></div>
+    <div class="swatch swatch--green">     <div class="swatch__name">Green</div>      <div class="swatch__hex">#457A3E</div><div class="swatch__pms">7741 C</div></div>
+    <div class="swatch swatch--light-blue"><div class="swatch__name">Light Blue</div> <div class="swatch__hex">#CEE2FF</div><div class="swatch__pms">2707 C</div></div>
+    <div class="swatch swatch--gold">      <div class="swatch__name">Gold</div>       <div class="swatch__hex">#C5A757</div><div class="swatch__pms">4019 C</div></div>
+  </div>
+
+  <p class="note" style="margin-top:14px;">Strategic complement to the primary palette. <b>Use on social media, e-newsletters, promotional items (shirts, hats, bottles), and accent details.</b> Adds depth without overshadowing the core identity. Brand guide p.25–26.</p>
+
+  <div class="group-label">WCAG body-text pairings · text on background</div>
+  <table class="contrast-table">
+    <thead><tr><th>Sample</th><th>Ratio</th><th>AA body 4.5:1</th><th>AA large 3:1</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#2A4562; border:1px solid var(--border);">Navy on White</span></td><td class="ratio">9.8</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Body, headlines</td></tr>
+      <tr><td><span class="sample" style="background:#2A4562; color:#FFFFFF;">White on Navy</span></td><td class="ratio">9.8</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Dark sections, social</td></tr>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#457A3E; border:1px solid var(--border);">Green on White</span></td><td class="ratio">5.1</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Confirmation, labels</td></tr>
+      <tr><td><span class="sample" style="background:#457A3E; color:#FFFFFF;">White on Green</span></td><td class="ratio">5.1</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Success states</td></tr>
+      <tr><td><span class="sample" style="background:#CEE2FF; color:#2A4562;">Navy on Light Blue</span></td><td class="ratio">7.5</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Editorial sections</td></tr>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#CEE2FF; border:1px solid var(--border);">Light Blue on White</span></td><td class="ratio">1.3</td><td class="fail">FAIL</td><td class="fail">FAIL</td><td>Backgrounds only — never text</td></tr>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#C5A757; border:1px solid var(--border);">Gold on White</span></td><td class="ratio">2.3</td><td class="fail">FAIL</td><td class="fail">FAIL</td><td>Never as text on white</td></tr>
+      <tr><td><span class="sample" style="background:#C5A757; color:#FFFFFF;">White on Gold</span></td><td class="ratio">2.3</td><td class="fail">FAIL</td><td class="fail">FAIL</td><td>Never use — pair Gold w/ Black</td></tr>
+      <tr><td><span class="sample" style="background:#C5A757; color:#000000;">Black on Gold</span></td><td class="ratio">9.1</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Editorial accent on gold fill</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note"><b>Read this:</b> Gold (#C5A757) and Light Blue (#CEE2FF) are <b>fill colors only</b> — never set them as text on a white surface. Pair Gold with Black text. Light Blue pairs with Navy. Navy + Green are the only secondaries safe as text on white.</p>
+</div>
+</body></html>

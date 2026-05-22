@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Buttons</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:flex; gap:12px; align-items:center; flex-wrap: wrap; margin-top:10px; }
+  .row + .row { margin-top: 14px; }
+  .group-label {
+    font-family: var(--font-body); font-size:10px; font-weight:500;
+    letter-spacing:0.06em; text-transform:uppercase; color: var(--fg-subtle);
+    margin: 18px 0 0;
+  }
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family: var(--font-heading); font-weight:600;
+    letter-spacing: var(--tracking-body); text-transform: uppercase;
+    font-size: 14px; padding: 10px 18px; border-radius: var(--radius-sm);
+    border: 1px solid transparent; cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(193,39,45,0.30); }
+
+  .btn--primary   { background: var(--accent); color: #fff; }
+  .btn--secondary { background: var(--fg-muted); color: #fff; }
+  .btn--outline   { background: #fff; color: var(--fg-muted); border-color: var(--fg-muted); }
+
+  .btn--hover     { background: var(--accent-hover); color: #fff; }
+  .btn--focus     { background: var(--accent); color: #fff; box-shadow: 0 0 0 3px rgba(193,39,45,0.30); }
+  .btn--disabled  { background: var(--accent); color: #fff; opacity: 0.5; cursor: not-allowed; }
+
+  .note { font-family: var(--font-body); font-size:11px; color: var(--fg-muted); margin-top: 14px; line-height:1.55; }
+  .note b { color: var(--fg); font-weight:600; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label" style="margin-bottom:4px;">Buttons · Mona Sans Bold uppercase</div>
+
+  <div class="group-label">Variants · rest</div>
+  <div class="row">
+    <button class="btn btn--primary">Start a conversation</button>
+    <button class="btn btn--secondary">Learn more</button>
+    <button class="btn btn--outline">See projects</button>
+  </div>
+
+  <div class="group-label">States · primary</div>
+  <div class="row">
+    <button class="btn btn--primary">Rest</button>
+    <button class="btn btn--hover">Hover</button>
+    <button class="btn btn--focus">Focus</button>
+    <button class="btn btn--disabled" disabled>Disabled</button>
+  </div>
+
+  <p class="note"><b>Hover</b> darkens to <code style="font-family:ui-monospace,Menlo,monospace;">--accent-hover</code> (#A31F24). <b>Focus</b> adds a 3px Fusion-Red glow at 30% opacity. <b>Disabled</b> = primary at 50% opacity, no hover.</p>
+</div>
+</body></html>

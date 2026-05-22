@@ -1,0 +1,259 @@
+/* v2026.05.06a · Brand Guidelines v1 (10.14.2025) — canonical */
+/* Fusion Audio + Video — Colors & Type
+ * Source: Fusion Brand Guidelines v1 (10.14.2025)
+ *
+ * TYPOGRAPHY ROLES (per guide p.28–30):
+ *   - Helvetica                = LOGO ONLY
+ *   - Mona Sans Bold (700)     = HEADLINE              (tracking 25/1000em)
+ *   - Noto Serif Regular (400) = SUBHEADLINE + QUOTE   (tracking 25/1000em, italic OK)
+ *   - League Spartan Regular   = PARAGRAPH / BODY / UI (tracking 10/1000em)
+ *
+ * COLOR:
+ *   PRIMARY:   Fusion Gray #939598 · Fusion Red #C1272D · Black #000000 ·
+ *              Dark Gray #414042 · Light Gray #D1D3D4
+ *   SECONDARY: Navy #2A4562 · Green #457A3E · Light Blue #CEE2FF · Gold #C5A757
+ *
+ * VISUAL STYLE: generous white space, bright + airy, avoid heavy black.
+ */
+
+@import url("fonts/brand-fonts.css");
+
+:root {
+  /* ---------- PRIMARY PALETTE ---------- */
+  --fusion-gray:       #939598;  /* Primary logo color, neutral base */
+  --fusion-red:        #C1272D;  /* Accent — CTAs, dividers, AUDIO+VIDEO */
+  --fusion-red-hover:  #A31F24;
+  --fusion-black:      #000000;  /* Text + high-contrast */
+  --fusion-dark-gray:  #414042;  /* Section backgrounds, dark text */
+  --fusion-light-gray: #D1D3D4;  /* Backgrounds, borders, subtle fills */
+  --fusion-white:      #FFFFFF;
+
+  /* ---------- SECONDARY PALETTE (social / internal / e-news) ---------- */
+  --fusion-navy:       #2A4562;
+  --fusion-green:      #457A3E;
+  --fusion-light-blue: #CEE2FF;
+  --fusion-gold:       #C5A757;
+
+  /* ---------- SEMANTIC COLORS ---------- */
+  --bg:            #FFFFFF;
+  --bg-subtle:     #F4F4F5;
+  --bg-muted:      var(--fusion-light-gray);
+  --bg-inverse:    var(--fusion-dark-gray);
+
+  --fg:            var(--fusion-black);
+  --fg-muted:      var(--fusion-dark-gray);
+  --fg-subtle:     var(--fusion-gray);
+  --fg-inverse:    #FFFFFF;
+
+  --accent:        var(--fusion-red);
+  --accent-hover:  var(--fusion-red-hover);
+
+  --border:        var(--fusion-light-gray);
+  --border-strong: var(--fusion-gray);
+
+  /* ---------- TYPE FAMILIES (per Brand Guidelines v1) ---------- */
+  --font-heading:   "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display:   "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-body:      "League Spartan", Arial, Helvetica, sans-serif;
+  --font-ui:        var(--font-body);
+  --font-logo:      "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* ---------- TYPE SCALE ---------- */
+  --fs-hero:    4.5rem;    /* 72 — H1 hero */
+  --fs-h2:      3rem;      /* 48 — Section heading */
+  --fs-h3:      2.25rem;   /* 36 — Sub-headline */
+  --fs-h4:      1.5rem;    /* 24 — Subhead */
+  --fs-body:    1.125rem;  /* 18 — body */
+  --fs-ui:      0.875rem;  /* 14 — UI */
+  --fs-meta:    0.75rem;   /* 12 — meta / fine print */
+
+  /* ---------- TRACKING (per guide p.28–30) ---------- */
+  --tracking-display:   0.025em;   /* Noto Serif 25/1000 */
+  --tracking-heading:   0.025em;   /* Mona Sans Bold 25/1000 */
+  --tracking-body:      0.010em;   /* League Spartan 10/1000 */
+  --tracking-label:     0.06em;    /* micro-label caps */
+
+  /* ---------- LEADING ---------- */
+  --lh-display: 1.05;
+  --lh-heading: 1.20;
+  --lh-body:    1.50;
+  --lh-ui:      1.40;
+
+  /* ---------- SPACING ---------- */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  6rem;
+  --space-2xl: 8rem;
+
+  /* ---------- RADIUS ---------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* ---------- ELEVATION ---------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.10);
+
+  /* ---------- MOTION ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-med:  200ms;
+  --dur-slow: 320ms;
+
+  /* ---------- LAYOUT ---------- */
+  --container-max: 1200px;
+  --measure:       68ch;
+}
+
+/* ============================================================
+ * BASE TYPE
+ * ============================================================ */
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--fg);
+  margin: 0;
+}
+
+/* ============================================================
+ * SEMANTIC TYPE — per Brand Guidelines v1
+ * - h1, h2, h3        → Mona Sans Bold 700  (HEADLINE)
+ * - .display, .subhead, .pull-quote, blockquote → Noto Serif (SUBHEAD/QUOTE; italic accent)
+ * - p, body, ui       → League Spartan 400  (BODY)
+ * - One italic word inside an h1 = Noto Serif italic in Fusion Red.
+ * ============================================================ */
+
+h1, .h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-heading);
+  color: var(--fg);
+  margin: 0 0 var(--space-md);
+  text-wrap: pretty;
+}
+
+/* Italic accent word inside a headline = Noto Serif italic, Fusion Red */
+h1 em, .h1 em, h2 em, .h2 em, .display em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: var(--tracking-display);
+}
+
+h2, .h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 var(--space-md);
+}
+
+h3, .h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 var(--space-sm);
+}
+
+h4, .h4, .subhead {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h4);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-sm);
+  color: var(--fg-muted);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-md);
+  text-wrap: pretty;
+}
+
+p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  margin: 0 0 var(--space-sm);
+  max-width: var(--measure);
+  letter-spacing: var(--tracking-body);
+}
+
+.pull-quote,
+blockquote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-muted);
+  margin: 0 0 var(--space-md);
+}
+
+.eyebrow,
+.caption,
+.ui-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.meta {
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: var(--fg-subtle);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+a:hover { border-bottom-color: var(--accent); }
+
+em      { font-style: italic; }
+strong  { font-weight: 700; }
+
+/* ============================================================
+ * UTILITY: Fusion red divider — brand signature accent
+ * ============================================================ */
+.fusion-divider {
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: var(--accent);
+  border: 0;
+  margin: 0 0 var(--space-md);
+}

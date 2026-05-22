@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Radius scale</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:flex; gap:18px; margin-top:6px; }
+  .tile {
+    width: 132px; height: 92px; background: #D1D3D4; border: 1px solid #B5B8BA;
+    display: flex; align-items: flex-end; padding: 10px 12px;
+    font-family: ui-monospace,"SF Mono",Menlo,monospace; font-size: 11px; color: #414042;
+  }
+  .tile--sm   { border-radius: 4px; }
+  .tile--md   { border-radius: 8px; }
+  .tile--lg   { border-radius: 16px; }
+  .tile--full { border-radius: 999px; height: 92px; width: 92px; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label" style="margin-bottom:14px;">Corner radius</div>
+  <div class="row">
+    <div class="tile tile--sm">sm · 4px</div>
+    <div class="tile tile--md">md · 8px</div>
+    <div class="tile tile--lg">lg · 16px</div>
+    <div class="tile tile--full">full</div>
+  </div>
+</div>
+</body></html>

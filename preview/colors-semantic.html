@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Semantic colors</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+  .sem {
+    padding: 10px 12px; border-radius: var(--radius-sm); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px;
+  }
+  .sem__chip { width:20px; height:20px; border-radius:4px; border:1px solid rgba(0,0,0,0.08); flex:0 0 auto; }
+  .sem__var  { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11px; color:var(--fg-muted); }
+  .sem__val  { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:10.5px; color:var(--fg-subtle); }
+  .sem__col  { display:flex; flex-direction:column; gap:1px; min-width:0; }
+  .group-label { font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color: var(--fg-subtle); margin: 18px 0 8px; }
+
+  .rules { padding: 12px 14px; background: #FAFAFB; border:1px solid var(--border); border-radius: 6px; font-family: var(--font-body); font-size: 12px; line-height: 1.6; color: var(--fg-muted); }
+  .rules b { color: var(--fg); font-weight:600; }
+  .rules code { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11px; background:#F0F0F1; padding:1px 4px; border-radius:3px; }
+  .rules .ok { color:#1E6E2C; font-weight:600; }
+  .rules .no { color:#C1272D; font-weight:600; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label" style="margin-bottom:10px;">Semantic tokens · derived from primary palette</div>
+  <div class="grid">
+    <div class="sem"><div class="sem__col"><span class="sem__var">--bg</span><span class="sem__val">#FFFFFF</span></div><div class="sem__chip" style="background:#FFFFFF"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--bg-subtle</span><span class="sem__val">#F4F4F5</span></div><div class="sem__chip" style="background:#F4F4F5"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--bg-muted</span><span class="sem__val">#D1D3D4</span></div><div class="sem__chip" style="background:#D1D3D4"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--bg-inverse</span><span class="sem__val">#414042</span></div><div class="sem__chip" style="background:#414042"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--fg</span><span class="sem__val">#000000</span></div><div class="sem__chip" style="background:#000000"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--fg-muted</span><span class="sem__val">#414042</span></div><div class="sem__chip" style="background:#414042"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--fg-subtle</span><span class="sem__val">#939598</span></div><div class="sem__chip" style="background:#939598"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--accent</span><span class="sem__val">#C1272D</span></div><div class="sem__chip" style="background:#C1272D"></div></div>
+    <div class="sem"><div class="sem__col"><span class="sem__var">--border</span><span class="sem__val">#D1D3D4</span></div><div class="sem__chip" style="background:#D1D3D4"></div></div>
+  </div>
+
+  <div class="group-label">Token usage rules</div>
+  <div class="rules">
+    <b>Body text</b> uses <code>--fg</code> (#000) or <code>--fg-muted</code> (#414042) — both PASS AA on <code>--bg</code>.<br>
+    <b>Eyebrows, meta, captions, disabled state</b> use <code>--fg-subtle</code> (#939598). <span class="no">3.0:1 on white</span> — restrict to ≥14px UI labels or ≥24px display. Never paragraphs.<br>
+    <b>Backgrounds</b>: <code>--bg-muted</code> (Light Gray) is a fill, never a text color.<br>
+    <b>Accent</b>: Fusion Red is link/CTA only — never paragraphs. 5.8:1 on white = PASS AA all sizes.<br>
+    <b>Inverse surfaces</b>: <code>--bg-inverse</code> (Dark Gray) + <code>--fg-inverse</code> (white) = 10.3:1 PASS AAA. Use for dark sections; avoid full black per brand guide.
+  </div>
+</div>
+</body></html>

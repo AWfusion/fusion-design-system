@@ -1,0 +1,303 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Voice &amp; tone</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  /* Verified against Fusion Brand Messaging Strategy (8.21.25 v2)
+     - 5 voice principles, p.7 ("What It Is")
+     - 5 anti-patterns, p.8 ("What It Is Not")
+     - Canonical "Voice in Action" quote, p.7
+     - Canonical "What Not To Say" example, p.8
+     - B2B vs B2C pillars, p.10
+  */
+
+  .lede {
+    font-family: var(--font-body);
+    font-size: 13.5px; line-height: 1.55; color: var(--fg-muted);
+    margin: 6px 0 18px;
+  }
+
+  .principles {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px;
+  }
+  .principles li {
+    font-family: var(--font-body); font-size: 13px; line-height: 1.45;
+    padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+    background: #FAFAFB;
+    border-radius: 0 4px 4px 0;
+  }
+  .principles li b {
+    display: block; color: var(--accent);
+    font-weight: 600; letter-spacing: 0.01em;
+    margin-bottom: 2px;
+  }
+  .principles--neg li {
+    border-left-color: var(--fg-muted);
+    background: var(--bg-subtle);
+  }
+  .principles--neg li b { color: var(--fg-muted); }
+
+  .group-label {
+    font-family: var(--font-body); font-size: 11px;
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--fg-subtle); margin: 22px 0 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: baseline; justify-content: space-between;
+  }
+  .group-label small {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10px; color: var(--fg-subtle);
+    font-weight: 400; letter-spacing: 0; text-transform: none;
+  }
+
+  .voice-action {
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    background: #F4F7F2; border-left: 3px solid var(--fusion-green);
+    font-family: var(--font-display); font-style: italic;
+    font-size: 16px; line-height: 1.5; color: #1F3C1A;
+    letter-spacing: var(--tracking-display);
+  }
+  .voice-action::before {
+    content: "Voice in action";
+    display: block;
+    font-family: var(--font-body); font-style: normal;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--fusion-green);
+    margin-bottom: 6px; letter-spacing: 0.08em;
+  }
+
+  .anti-action {
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    background: #FBF0F0; border-left: 3px solid var(--accent);
+    font-family: var(--font-body);
+    font-size: 13.5px; line-height: 1.5; color: #5A1618;
+    text-decoration: line-through; text-decoration-color: rgba(90,22,24,0.45);
+  }
+  .anti-action::before {
+    content: "What not to say";
+    display: block;
+    font-family: var(--font-body);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 6px; text-decoration: none;
+  }
+
+  .examples { display: flex; flex-direction: column; gap: 10px; }
+  .ok, .no {
+    padding: 12px 14px; border-radius: var(--radius-sm);
+    font-family: var(--font-body); font-size: 13.5px; line-height: 1.55;
+    letter-spacing: var(--tracking-body);
+  }
+  .ok { background: #F4F7F2; border-left: 3px solid var(--fusion-green); color: #1F3C1A; }
+  .no {
+    background: #FBF0F0; border-left: 3px solid var(--accent); color: #5A1618;
+    text-decoration: line-through; text-decoration-color: rgba(90,22,24,0.45);
+  }
+  .lbl {
+    font-family: var(--font-body); font-size: 10px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    display: block; margin-bottom: 4px; font-weight: 600;
+    text-decoration: none;
+  }
+  .lbl--ok { color: var(--fusion-green); }
+  .lbl--no { color: var(--accent); }
+
+  .lex {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .lex__col {
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .lex__col--use { background: #F4F7F2; border-color: #C7DFC1; }
+  .lex__col--avoid { background: #FBF0F0; border-color: #EBC5C7; }
+  .lex__head {
+    font-family: var(--font-body); font-size: 10px;
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .lex__col--use .lex__head { color: var(--fusion-green); }
+  .lex__col--avoid .lex__head { color: var(--accent); }
+  .lex__list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .lex__list li {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px; padding: 3px 8px; border-radius: 3px;
+    background: rgba(255,255,255,0.6);
+  }
+  .lex__col--use .lex__list li { color: #1F3C1A; }
+  .lex__col--avoid .lex__list li {
+    color: #5A1618;
+    text-decoration: line-through; text-decoration-color: rgba(90,22,24,0.4);
+  }
+
+  .audiences { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .aud {
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    background: var(--bg-subtle); border: 1px solid var(--border);
+  }
+  .aud__head {
+    font-family: var(--font-heading); font-weight: 700;
+    font-size: 13px; letter-spacing: var(--tracking-heading);
+    color: var(--fg); margin: 0 0 4px;
+  }
+  .aud__who {
+    font-family: var(--font-body); font-size: 11px;
+    color: var(--fg-subtle); margin-bottom: 10px;
+  }
+  .aud__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .aud__list li {
+    font-family: var(--font-body); font-size: 12.5px; line-height: 1.4;
+    color: var(--fg-muted);
+    padding-left: 12px; position: relative;
+  }
+  .aud__list li::before {
+    content: ""; position: absolute; left: 0; top: 8px;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--accent);
+  }
+  .aud__list b { color: var(--fg); font-weight: 600; }
+
+  .source {
+    margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px; color: var(--fg-subtle); line-height: 1.6;
+  }
+  .source b { color: var(--fg-muted); font-weight: 600; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label">Voice &amp; tone · canonical</div>
+  <p class="lede">
+    Fusion's voice is informative without being technical, warm without being casual, confident without being exclusive. It treats clients as collaborators — not buyers — and translates complex AV systems into language a homeowner, builder, or architect can act on.
+  </p>
+
+  <div class="group-label">Five principles · what the voice IS<small>messaging guide · p.7</small></div>
+  <ul class="principles">
+    <li><b>Informative, clear, and helpful</b>We communicate with precision and purpose.</li>
+    <li><b>Human and collaborative</b>We speak like real people who care about our clients.</li>
+    <li><b>Optimistic and practical</b>We focus on solutions, not problems.</li>
+    <li><b>Technology made approachable</b>We translate complexity into clarity.</li>
+    <li><b>Positive and welcoming</b>We invite clients into conversations about their needs.</li>
+  </ul>
+
+  <div class="voice-action" style="margin-top:14px;">
+    We help you feel confident using your technology every day, whether at home or at work. Our team is here to guide you, offer support, and find solutions together.
+  </div>
+
+  <div class="group-label">Five anti-patterns · what the voice is NOT<small>messaging guide · p.8</small></div>
+  <ul class="principles principles--neg">
+    <li><b>Not overly technical</b>No industry jargon when plain language works.</li>
+    <li><b>Not robotic or distant</b>Real people, not corporate auto-replies.</li>
+    <li><b>No empty marketing buzzwords</b>Avoid "effortless," "beautiful," "seamless."</li>
+    <li><b>Not complexity or exclusivity</b>We don't gatekeep with jargon or price-signaling.</li>
+    <li><b>Not condescending</b>Never assume clients know — or don't know — the tech.</li>
+  </ul>
+
+  <div class="anti-action" style="margin-top:14px;">
+    Our proprietary integration algorithms deliver a seamlessly beautiful experience, effortlessly transforming your environment with cutting-edge technology that leverages next-generation platforms for the ultimate smart home ecosystem.
+  </div>
+
+  <div class="group-label">In voice / out of voice</div>
+  <div class="examples">
+    <div class="ok">
+      <span class="lbl lbl--ok">In voice</span>
+      Thoughtfully planned, custom built, and integrated to work in harmony with your space.
+    </div>
+    <div class="no">
+      <span class="lbl lbl--no">Out of voice</span>
+      A seamless, next-generation ecosystem for your cutting-edge smart home.
+    </div>
+    <div class="ok">
+      <span class="lbl lbl--ok">In voice</span>
+      Three friends from Greenville started Fusion in 2003. Twenty-three years later, our in-house team supports you every hour of every day.
+    </div>
+    <div class="no">
+      <span class="lbl lbl--no">Out of voice</span>
+      Industry-leading AV solutions provider revolutionizing the connected lifestyle experience since 2003.
+    </div>
+    <div class="ok">
+      <span class="lbl lbl--ok">In voice</span>
+      Technology isn't always perfect — that's why our service team is available 24/7, 365 days a year.
+    </div>
+    <div class="no">
+      <span class="lbl lbl--no">Out of voice</span>
+      Our proprietary support framework leverages best-in-class processes to deliver unparalleled uptime.
+    </div>
+  </div>
+
+  <div class="group-label">Vocabulary</div>
+  <div class="lex">
+    <div class="lex__col lex__col--use">
+      <div class="lex__head">Use</div>
+      <ul class="lex__list">
+        <li>thoughtfully planned</li>
+        <li>custom built</li>
+        <li>integrated</li>
+        <li>in harmony</li>
+        <li>complement</li>
+        <li>design intent</li>
+        <li>trusted partner</li>
+        <li>peace of mind</li>
+        <li>clarity</li>
+        <li>confidence</li>
+        <li>support</li>
+        <li>tailored</li>
+        <li>reliable</li>
+        <li>in-house team</li>
+        <li>24/7/365</li>
+      </ul>
+    </div>
+    <div class="lex__col lex__col--avoid">
+      <div class="lex__head">Avoid</div>
+      <ul class="lex__list">
+        <li>seamless</li>
+        <li>effortless</li>
+        <li>beautiful</li>
+        <li>cutting-edge</li>
+        <li>next-generation</li>
+        <li>smart home ecosystem</li>
+        <li>proprietary</li>
+        <li>leverage</li>
+        <li>revolutionize</li>
+        <li>best-in-class</li>
+        <li>turnkey</li>
+        <li>synergy</li>
+        <li>unparalleled</li>
+        <li>industry-leading</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="group-label">Audience tone · pillars to lead with<small>messaging guide · p.10</small></div>
+  <div class="audiences">
+    <div class="aud">
+      <div class="aud__head">B2B</div>
+      <div class="aud__who">Builders · architects · designers · commercial clients</div>
+      <ul class="aud__list">
+        <li><b>True partnership</b> — reliable; respectful of timelines, budgets, project goals</li>
+        <li><b>Design consideration</b> — technology that respects and enhances design intent</li>
+        <li><b>Value addition</b> — help clients offer more value to their customers</li>
+        <li><b>Process expertise</b> — clear communication, documentation, collaboration</li>
+      </ul>
+    </div>
+    <div class="aud">
+      <div class="aud__head">B2C</div>
+      <div class="aud__who">Homeowners · business users</div>
+      <ul class="aud__list">
+        <li><b>Quality of life</b> — technology that makes daily activities more enjoyable</li>
+        <li><b>Performance</b> — reliable technology that consistently works how you need it</li>
+        <li><b>Simplicity</b> — intuitive systems that fit naturally into daily routines</li>
+        <li><b>Peace of mind</b> — protection, privacy, and support whenever you need it</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="source">
+    <b>Source:</b> Fusion Brand Messaging Strategy · 8.21.25 v2 · pages 7, 8, 10<br>
+    <b>Use for:</b> website copy, proposals, email templates, voicemail scripts, sales decks, social posts<br>
+    <b>Quick test:</b> if a sentence would be at home in a tech-vendor press release, rewrite it.
+  </div>
+</div>
+</body></html>

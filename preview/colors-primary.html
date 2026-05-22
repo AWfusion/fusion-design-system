@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Primary colors</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .swatch--black      { background:#000000; color:#fff; }
+  .swatch--dark-gray  { background:#414042; color:#fff; }
+  .swatch--gray       { background:#939598; color:#fff; }
+  .swatch--light-gray { background:#D1D3D4; color:#000; }
+  .swatch--red        { background:#C1272D; color:#fff; border-color:#C1272D; }
+  .swatch__pms { font-family: ui-monospace,"SF Mono",Menlo,monospace; font-size:9.5px; opacity:0.7; margin-top:2px; }
+
+  .group-label { font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color: var(--fg-subtle); margin: 20px 0 8px; }
+
+  .contrast-table { width:100%; border-collapse:collapse; font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11px; margin-top: 4px; }
+  .contrast-table th, .contrast-table td { padding: 7px 8px; text-align:left; border-bottom:1px solid var(--border); }
+  .contrast-table th { font-weight:600; color: var(--fg-muted); font-size:10px; text-transform:uppercase; letter-spacing:0.04em; }
+  .contrast-table .ratio { font-weight:600; color: var(--fg); }
+  .contrast-table .sample { display:inline-flex; align-items:center; justify-content:center; width:130px; height:26px; border-radius:3px; font-family: var(--font-body); font-size:12px; font-weight:500; letter-spacing:0.01em; }
+  .pass  { color: #1E6E2C; font-weight:600; }
+  .fail  { color: #C1272D; font-weight:600; }
+  .meh   { color: #B47A00; font-weight:600; }
+  .note { font-family: var(--font-body); font-size:12px; line-height:1.55; color: var(--fg-muted); margin-top:10px; }
+  .note b { color: var(--fg); font-weight:600; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label" style="margin-bottom:8px;">Primary brand colors</div>
+  <div class="swatch-row">
+    <div class="swatch swatch--gray">       <div class="swatch__name">Fusion Gray</div>    <div class="swatch__hex">#939598</div><div class="swatch__pms">Cool Gray 8 C</div></div>
+    <div class="swatch swatch--red">        <div class="swatch__name">Fusion Red</div>     <div class="swatch__hex">#C1272D</div><div class="swatch__pms">200 C</div></div>
+    <div class="swatch swatch--black">      <div class="swatch__name">Black</div>          <div class="swatch__hex">#000000</div><div class="swatch__pms">Black 3 C</div></div>
+    <div class="swatch swatch--dark-gray">  <div class="swatch__name">Dark Gray</div>      <div class="swatch__hex">#414042</div><div class="swatch__pms">Cool Gray 11 C</div></div>
+    <div class="swatch swatch--light-gray"> <div class="swatch__name">Light Gray</div>     <div class="swatch__hex">#D1D3D4</div><div class="swatch__pms">Cool Gray 2 C</div></div>
+  </div>
+
+  <p class="note" style="margin-top:14px;">Core brand identity. Used across logos, marketing, stationery, packaging. <b>Keep layouts bright and airy — avoid heavy use of black.</b> Brand guide p.23.</p>
+
+  <div class="group-label">WCAG body-text pairings · text on background</div>
+  <table class="contrast-table">
+    <thead><tr><th>Sample</th><th>Ratio</th><th>AA body 4.5:1</th><th>AA large 3:1</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#000000; border:1px solid var(--border);">Black on White</span></td><td class="ratio">21.0</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Body, all sizes</td></tr>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#414042; border:1px solid var(--border);">Dark Gray on White</span></td><td class="ratio">10.3</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Body, all sizes</td></tr>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#C1272D; border:1px solid var(--border);">Fusion Red on White</span></td><td class="ratio">5.8</td><td class="pass">PASS</td><td class="pass">PASS</td><td>CTAs, links, body</td></tr>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#939598; border:1px solid var(--border);">Fusion Gray on White</span></td><td class="ratio">3.0</td><td class="fail">FAIL</td><td class="pass">PASS</td><td>Large text only (24px+)</td></tr>
+      <tr><td><span class="sample" style="background:#FFFFFF; color:#D1D3D4; border:1px solid var(--border);">Light Gray on White</span></td><td class="ratio">1.5</td><td class="fail">FAIL</td><td class="fail">FAIL</td><td>Decorative only — never text</td></tr>
+      <tr><td><span class="sample" style="background:#000000; color:#FFFFFF;">White on Black</span></td><td class="ratio">21.0</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Avoid heavy black per brand</td></tr>
+      <tr><td><span class="sample" style="background:#414042; color:#FFFFFF;">White on Dark Gray</span></td><td class="ratio">10.3</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Dark sections, footers</td></tr>
+      <tr><td><span class="sample" style="background:#C1272D; color:#FFFFFF;">White on Fusion Red</span></td><td class="ratio">5.8</td><td class="pass">PASS</td><td class="pass">PASS</td><td>Primary buttons</td></tr>
+      <tr><td><span class="sample" style="background:#939598; color:#FFFFFF;">White on Fusion Gray</span></td><td class="ratio">3.0</td><td class="fail">FAIL</td><td class="pass">PASS</td><td>Large display only</td></tr>
+      <tr><td><span class="sample" style="background:#C1272D; color:#000000;">Black on Fusion Red</span></td><td class="ratio">3.6</td><td class="fail">FAIL</td><td class="pass">PASS</td><td>Large display only</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note"><b>Read this:</b> Fusion Gray is the primary logo color but at body-text sizes (&lt;24px) it fails AA on white. Use Black or Dark Gray for body copy; reserve Fusion Gray for large display, UI muted labels, or backgrounds — not paragraph text.</p>
+</div>
+</body></html>

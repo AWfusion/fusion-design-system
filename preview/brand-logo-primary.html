@@ -1,0 +1,369 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Logo · rules &amp; usage</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .intro { font-size:13px; color:#414042; margin:8px 0 0; }
+  code { font-family:ui-monospace,Menlo,monospace; font-size:.92em; background:#F4F4F5; padding:0 4px; border-radius:3px; }
+
+  /* Logo — recolored via CSS custom properties that inherit across SVG <use>. */
+  .fusion-logo { display:block; --wm-fill: currentColor; --av-fill: currentColor;
+                 --wm-stroke: none; --av-stroke: none; --wm-sw: 0; --av-sw: 0; }
+
+  .v-grayred   { --wm-fill:#939598; --av-fill:#C1272D; }
+  .v-blackred  { --wm-fill:#000000; --av-fill:#C1272D; }
+  .v-darkred   { --wm-fill:#414042; --av-fill:#C1272D; }
+  .v-lightred  { --wm-fill:#D1D3D4; --av-fill:#C1272D; }
+  .v-1c-gray   { --wm-fill:#939598; --av-fill:#939598; }
+  .v-1c-black  { --wm-fill:#000000; --av-fill:#000000; }
+  .v-1c-dark   { --wm-fill:#414042; --av-fill:#414042; }
+  .v-1c-light  { --wm-fill:#D1D3D4; --av-fill:#D1D3D4; }
+  .v-reverse-all { --wm-fill:#FFFFFF; --av-fill:#FFFFFF; }
+  .v-reverse-red { --wm-fill:#FFFFFF; --av-fill:#C1272D; }
+
+  .section { margin-top:26px; padding-top:22px; border-top:1px solid var(--border); }
+  .section h3 {
+    margin:0 0 14px; font-size:11px; font-weight:600;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-subtle);
+  }
+  .section h3 small { color:#939598; font-weight:400; text-transform:none; letter-spacing:0; margin-left:8px; font-family:ui-monospace,Menlo,monospace; font-size:10px; }
+
+  /* Variants strip */
+  .variants { display:flex; flex-direction:column; gap:14px; }
+  .variant-row {
+    display:flex; align-items:center; gap:18px;
+    padding:18px 20px; border:1px solid var(--border); border-radius:10px;
+  }
+  .variant-row.dark { background:#414042; border-color:#414042; }
+  .variant-row.gray { background:#939598; border-color:#939598; }
+  .variant-row.lightgray { background:#D1D3D4; border-color:#D1D3D4; }
+  .variant-row .stage { flex: 0 0 280px; display:flex; align-items:center; }
+  .variant-row .stage .fusion-logo { width:280px; height:auto; }
+  .variant-meta { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .variant-meta .name { font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
+  .variant-row.dark .variant-meta .name, .variant-row.gray .variant-meta .name { color:#fff; }
+  .variant-row.dark .variant-meta .desc, .variant-row.gray .variant-meta .desc { color:#D1D3D4; }
+  .variant-meta .desc { font-size:11.5px; color:#414042; }
+  .variant-meta .file { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:#939598; margin-top:2px; }
+  .variant-row.dark .variant-meta .file, .variant-row.gray .variant-meta .file { color:#D1D3D4; }
+  .variant-meta .file .missing { color:#C1272D; font-weight:600; }
+
+  /* Clear-space diagram */
+  .clear-zone {
+    position:relative; margin: 4px auto 0;
+    width: 458px; height: 208px; box-sizing:border-box;
+    background:#FFFFFF;
+  }
+  .clear-zone .outer {
+    position:absolute; inset:0;
+    border: 1.5px solid #C1272D;
+  }
+  .clear-zone .inner {
+    position:absolute; top:29px; left:29px; right:29px; bottom:29px;
+    border: 1px dashed #939598;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .clear-zone .inner .fusion-logo { width:400px; height:auto; }
+  .clear-zone .x {
+    position:absolute; font-family:var(--font-body); font-size:14px;
+    font-weight:500; color:#414042;
+  }
+  .clear-zone .x.tl { top:6px; left:36px; }
+  .clear-zone .x.tr { top:6px; right:36px; }
+  .clear-zone .x.bl { bottom:6px; left:36px; }
+  .clear-zone .x.br { bottom:6px; right:36px; }
+  .clear-zone-callout {
+    margin-top: 10px;
+    display:flex; gap:14px; align-items:center; justify-content:center;
+    font-family:ui-monospace,Menlo,monospace; font-size:11px; color:#414042;
+  }
+  .clear-zone-callout .av-bar {
+    display:inline-block; width:80px; height:14px;
+    background: #FFFFFF; border: 1px solid #C1272D;
+  }
+  .clear-zone-callout b { color:#C1272D; font-weight:600; }
+
+  /* Sizing */
+  .sizing-row { display:flex; gap:36px; align-items:flex-end; justify-content:center; margin-top:6px; }
+  .sizing-cell { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .sizing-cell .fusion-logo { display:block; }
+  .sizing-cell.s-150 .fusion-logo { width:150px; }
+  .sizing-cell.s-200 .fusion-logo { width:200px; }
+  .sizing-label { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:#414042; text-align:center; }
+  .sizing-label b { color:#000; font-weight:600; }
+  .sizing-label .sub { color:#939598; display:block; font-size:10px; margin-top:2px; }
+
+  /* Backgrounds grid */
+  .bg-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+  .bg-tile {
+    height:108px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .bg-tile .fusion-logo { width:200px; height:auto; }
+  .bg-tile .bg-meta {
+    position:absolute; bottom:8px; left:12px;
+    font-family:ui-monospace,Menlo,monospace; font-size:10px; opacity:0.65;
+  }
+  .bg-tile.bg-fusiongray { background:#939598; }
+  .bg-tile.bg-black     { background:#000000; }
+  .bg-tile.bg-dark      { background:#414042; }
+  .bg-tile.bg-light     { background:#D1D3D4; }
+  .bg-tile.bg-fusiongray .bg-meta { color:#fff; }
+  .bg-tile.bg-black .bg-meta { color:#D1D3D4; }
+  .bg-tile.bg-dark .bg-meta { color:#D1D3D4; }
+  .bg-tile.bg-light .bg-meta { color:#414042; }
+
+  /* Misuse panel */
+  .misuse-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+  .misuse-tile {
+    position:relative; padding:14px 14px 32px;
+    border:1px solid var(--border); border-radius:10px;
+    background:#FFFFFF; min-height:128px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; overflow:hidden;
+  }
+  .misuse-tile .fusion-logo { width:140px; height:auto; }
+  .misuse-tile .x-mark {
+    position:absolute; top:6px; left:6px;
+    width:18px; height:18px; border-radius:50%;
+    background:#C1272D; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; line-height:1; font-weight:700;
+  }
+  .misuse-tile .x-mark::before { content:"\00D7"; }
+  .misuse-tile .rule {
+    position:absolute; bottom:8px; left:8px; right:8px;
+    text-align:center;
+    font-size:10.5px; font-weight:500;
+    letter-spacing:0.04em; text-transform:uppercase; color:#414042;
+  }
+  .misuse-tile .rule b { color:#C1272D; }
+
+  /* Misuse violations */
+  .m-rotate .fusion-logo   { transform: rotate(-12deg); }
+  .m-distort .fusion-logo  { transform: scaleX(0.62); transform-origin:center; }
+  .m-recolor .fusion-logo  { --wm-fill:#2A7F3E; --av-fill:#2BA9A0; }
+  .m-effects .fusion-logo  { filter: drop-shadow(3px 4px 4px rgba(0,0,0,0.45));
+                              --wm-fill:#939598; --av-fill:#C1272D; }
+  .m-legibility .fusion-logo { --wm-fill:#F5C7CA; --av-fill:#F5C7CA; }
+  .m-outline .fusion-logo  {
+    --wm-fill:none; --av-fill:none;
+    --wm-stroke:#414042; --av-stroke:#414042;
+    --wm-sw: 1.5; --av-sw: 1.5;
+  }
+
+  /* Meta */
+  .meta-foot {
+    margin-top:22px; padding-top:14px; border-top:1px solid var(--border);
+    font-family:ui-monospace,Menlo,monospace;
+    font-size:11px; line-height:1.7; color:var(--fg-muted);
+  }
+  .meta-foot b { color:#414042; font-weight:600; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label" style="margin-bottom:6px;">Primary logo · rules &amp; usage</div>
+  <p class="intro">The full Fusion Audio + Video lockup. Source files: <code>Fusion-Logo.svg</code>, <code>Fusion-Logo-medgray.svg</code>, <code>Fusion-Logo-white.svg</code>. Geometry is identical across color variants — fills are swapped via CSS to render every brand-approved combination. Rules per Brand Guidelines pages 13–19.</p>
+
+  <div class="section">
+    <h3>2-color logo<small>brand page 15 · primary lockup</small></h3>
+    <div class="variants">
+      <div class="variant-row">
+        <div class="stage"><svg class="fusion-logo v-grayred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">Gray FUSION · Red AUDIO+VIDEO</div>
+          <div class="desc">Primary 2-color treatment. Default for most light surfaces.</div>
+          <div class="file"><span class="missing">no shipped file</span> · recolored from <code>Fusion-Logo.svg</code></div>
+        </div>
+      </div>
+      <div class="variant-row">
+        <div class="stage"><svg class="fusion-logo v-blackred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">Black FUSION · Red AUDIO+VIDEO</div>
+          <div class="desc">High-contrast 2-color for editorial use.</div>
+          <div class="file">Fusion-Logo.svg</div>
+        </div>
+      </div>
+      <div class="variant-row">
+        <div class="stage"><svg class="fusion-logo v-darkred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">Dark gray FUSION · Red AUDIO+VIDEO</div>
+          <div class="desc">Softer than black; pairs with #414042 ink in print.</div>
+          <div class="file"><span class="missing">no shipped file</span> · recolored</div>
+        </div>
+      </div>
+      <div class="variant-row dark">
+        <div class="stage"><svg class="fusion-logo v-lightred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">Light gray FUSION · Red AUDIO+VIDEO</div>
+          <div class="desc">For mid-tone dark surfaces only. Avoid pure black backgrounds.</div>
+          <div class="file"><span class="missing">no shipped file</span> · recolored</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1-color logo<small>brand page 16 · single-ink applications</small></h3>
+    <div class="variants">
+      <div class="variant-row">
+        <div class="stage"><svg class="fusion-logo v-1c-gray" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">All Fusion Gray</div>
+          <div class="desc">Single-color use where red is unavailable.</div>
+          <div class="file">Fusion-Logo-medgray.svg</div>
+        </div>
+      </div>
+      <div class="variant-row">
+        <div class="stage"><svg class="fusion-logo v-1c-black" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">All Black</div>
+          <div class="desc">B&amp;W print, fax, single-plate runs.</div>
+          <div class="file"><span class="missing">no shipped file</span> · recolored</div>
+        </div>
+      </div>
+      <div class="variant-row">
+        <div class="stage"><svg class="fusion-logo v-1c-dark" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">All Dark Gray (#414042)</div>
+          <div class="desc">Softer single-color alternative to pure black.</div>
+          <div class="file"><span class="missing">no shipped file</span> · recolored</div>
+        </div>
+      </div>
+      <div class="variant-row dark">
+        <div class="stage"><svg class="fusion-logo v-1c-light" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">All Light Gray</div>
+          <div class="desc">Reverse-style watermark applications on mid-dark surfaces.</div>
+          <div class="file"><span class="missing">no shipped file</span> · recolored</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Reverse logo<small>brand page 17 · dark surfaces</small></h3>
+    <div class="variants">
+      <div class="variant-row dark">
+        <div class="stage"><svg class="fusion-logo v-reverse-all" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">All white · on dark</div>
+          <div class="desc">Default reverse. Use on #414042 or #000.</div>
+          <div class="file">Fusion-Logo-white.svg</div>
+        </div>
+      </div>
+      <div class="variant-row dark">
+        <div class="stage"><svg class="fusion-logo v-reverse-red" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+        <div class="variant-meta">
+          <div class="name">White FUSION · Red AUDIO+VIDEO · on dark</div>
+          <div class="desc">Reverse-with-accent. Use only when contrast is sufficient.</div>
+          <div class="file"><span class="missing">no shipped file</span> · recolored</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Exclusion zone<small>brand page 13 · clear space = X on all sides</small></h3>
+    <div class="clear-zone">
+      <span class="x tl">X</span>
+      <span class="x tr">X</span>
+      <span class="x bl">X</span>
+      <span class="x br">X</span>
+      <div class="outer"></div>
+      <div class="inner"><svg class="fusion-logo v-grayred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg></div>
+    </div>
+    <div class="clear-zone-callout">
+      <span><b>X</b> = height of <code>AUDIO+VIDEO</code> wordline</span>
+      <span class="av-bar" aria-hidden="true"></span>
+      <span style="color:#939598">clear space built into source files</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Sizing<small>brand page 14 · 150–200px digital · 1" minimum print</small></h3>
+    <div class="sizing-row">
+      <div class="sizing-cell s-150">
+        <svg class="fusion-logo v-grayred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <div class="sizing-label"><b>150 px</b><span class="sub">minimum digital</span></div>
+      </div>
+      <div class="sizing-cell s-200">
+        <svg class="fusion-logo v-grayred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <div class="sizing-label"><b>200 px</b><span class="sub">recommended digital</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Acceptable backgrounds<small>brand page 18</small></h3>
+    <div class="bg-grid">
+      <div class="bg-tile bg-fusiongray">
+        <svg class="fusion-logo v-blackred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="bg-meta">Fusion Gray · #939598</span>
+      </div>
+      <div class="bg-tile bg-black">
+        <svg class="fusion-logo v-reverse-red" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="bg-meta">Black · #000000</span>
+      </div>
+      <div class="bg-tile bg-dark">
+        <svg class="fusion-logo v-reverse-red" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="bg-meta">Dark Gray · #414042</span>
+      </div>
+      <div class="bg-tile bg-light">
+        <svg class="fusion-logo v-darkred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="bg-meta">Light Gray · #D1D3D4</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Misuse<small>brand page 19 · six rules</small></h3>
+    <div class="misuse-grid">
+      <div class="misuse-tile m-rotate">
+        <span class="x-mark" aria-hidden="true"></span>
+        <svg class="fusion-logo v-grayred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="rule"><b>Do not</b> rotate</span>
+      </div>
+      <div class="misuse-tile m-distort">
+        <span class="x-mark" aria-hidden="true"></span>
+        <svg class="fusion-logo v-grayred" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="rule"><b>Do not</b> distort or warp</span>
+      </div>
+      <div class="misuse-tile m-recolor">
+        <span class="x-mark" aria-hidden="true"></span>
+        <svg class="fusion-logo" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="rule"><b>Do not</b> change colors</span>
+      </div>
+      <div class="misuse-tile m-effects">
+        <span class="x-mark" aria-hidden="true"></span>
+        <svg class="fusion-logo" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="rule"><b>Do not</b> add effects</span>
+      </div>
+      <div class="misuse-tile m-legibility">
+        <span class="x-mark" aria-hidden="true"></span>
+        <svg class="fusion-logo" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="rule"><b>Do not</b> reduce legibility</span>
+      </div>
+      <div class="misuse-tile m-outline">
+        <span class="x-mark" aria-hidden="true"></span>
+        <svg class="fusion-logo" viewBox="0 0 1000 376.04"><use href="#fusion-logo"/></svg>
+        <span class="rule"><b>Do not</b> display as outline</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-foot">
+    <b>Source files (vector SVG):</b> assets/Fusion-Logo.svg · assets/Fusion-Logo-white.svg · assets/Fusion-Logo-medgray.svg<br>
+    <b>Sizing:</b> print min 1" wide · digital min 150–200 px wide · no max (scale uniformly only)<br>
+    <b>Clear space:</b> X = AUDIO+VIDEO height · already baked into source SVG padding<br>
+    <b>Variants without a shipped file</b> are recolored from the master geometry. Request matching source SVGs from brand if hand-off needs them as discrete assets.<br>
+    See brand guide pages 13–20 for the full ruleset and file-type reference.
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="fusion-logo" viewBox="0 0 1000 376.04">
+    <g fill="var(--wm-fill, currentColor)" stroke="var(--wm-stroke, none)" stroke-width="var(--wm-sw, 0)" vector-effect="non-scaling-stroke"><polygon points="50 29.9 50 237.17 101.31 237.17 101.31 156.59 171.75 156.59 171.75 115.13 101.31 115.13 101.31 73.1 204.22 73.1 204.22 29.9 50 29.9"></polygon><path d="M194.64,164.12V29.9H246v136c0,20.29,10.44,33.92,35.66,33.92,23.77,0,35.07-14.5,35.07-34.79V29.9H368V164.12c0,47.83-28.69,76.82-86.38,76.82-58,0-87-28.41-87-76.82"></path><path d="M358.12,172h51.6c2.32,20.87,15.95,29.57,40.59,29.57,16.81,0,33.33-6.09,33.33-21.75,0-16.52-16.81-20-45.22-27-35.94-8.41-73.92-19.43-73.92-62.91,0-44.35,35.95-63.77,82.33-63.77,44.93,0,79.72,20.29,81.74,63.77H478.43C476.4,74,464.22,65,445.09,65c-18,0-29.86,7.83-29.86,19.42,0,14.5,15.94,18,47,24.93,38.56,9,73.34,20.88,73.34,65.23,0,43.48-37.1,67.54-84.93,67.54-55.08,0-91.32-24.35-92.48-70.15"></path><rect x="528.28" y="29.9" width="51.31" height="207.27"></rect><path d="M573.62,134c0-62,39.71-108.12,102.33-108.12,62.9,0,102.62,46.09,102.62,108.12S738.85,242.1,676,242.1C613.33,242.1,573.62,196,573.62,134m152.77,0c0-37.68-16.53-66.67-50.15-66.67-33.34,0-50.45,29-50.45,66.67s17.11,66.39,50.45,66.39c33.62,0,50.15-28.7,50.15-66.39"></path><path d="M772.59,29.9h51.6L885.64,134c3.19,5.8,14.21,26.38,14.21,26.38h.58s-.58-24.93-.58-32.18V29.9H950V237.17H898.4L837.52,134.55c-3.47-5.51-14.78-27.83-14.78-27.83h-.58s.58,26.67.58,33.92v96.53H772.59Z"></path></g>
+    <g fill="var(--av-fill, currentColor)" stroke="var(--av-stroke, none)" stroke-width="var(--av-sw, 0)" vector-effect="non-scaling-stroke"><path d="M119,278.38H108L80.93,348H91.69l7.64-20.54h27.88L134.67,348h11.52l-27-69.15Zm4.85,40H102.7l10.66-29.34Z"></path><path d="M147.21,348.66h-13l-7.45-20.54H99.81l-7.64,20.54H79.92l27.63-71h11.93l.34.88Zm-12.06-1.38h10l-26.65-68.21h-10L81.94,347.28h9.27l7.64-20.54H127.7Zm-10.32-28.19H101.72L113.37,287Zm-21.14-1.38h19.18l-9.51-26.61Z"></path><path d="M217.09,322.63c0,5.9-1.46,10.42-4.34,13.42s-7.17,4.52-12.74,4.52c-5.89,0-10.46-1.53-13.56-4.54s-4.66-7.51-4.66-13.4V278.38H171.33v44.25c0,9.28,2.58,16.16,7.65,20.45s12.12,6.42,21,6.42c8.74,0,15.59-2.27,20.35-6.74s7.19-11.25,7.19-20.13V278.38H217.09Z"></path><path d="M200,350.19c-9.08,0-16.31-2.22-21.47-6.58s-7.9-11.49-7.9-21V277.69h11.84v44.94c0,5.7,1.5,10,4.45,12.91s7.37,4.34,13.08,4.34c5.38,0,9.49-1.45,12.24-4.31s4.15-7.23,4.15-12.94V277.69h11.84v44.94c0,9.08-2.49,16-7.41,20.64s-11.9,6.92-20.82,6.92m-28-71.12v43.56c0,9.07,2.5,15.76,7.41,19.92s11.84,6.26,20.58,6.26c8.56,0,15.24-2.21,19.87-6.55s7-10.95,7-19.63V279.07h-9.08v43.56c0,6.09-1.52,10.76-4.53,13.9s-7.47,4.73-13.24,4.73c-6.08,0-10.81-1.59-14-4.73s-4.87-7.81-4.87-13.9V279.07Z"></path><path d="M285.32,278.38h-24.1V348h24.1a41.7,41.7,0,0,0,15-2.44,26.41,26.41,0,0,0,10.49-7.11A29.31,29.31,0,0,0,316.84,327a56.39,56.39,0,0,0,1.94-15.43c0-11.1-2.94-19.5-8.72-25s-14.1-8.21-24.74-8.21m23,34.41a38.4,38.4,0,0,1-1.26,10.55,25.52,25.52,0,0,1-3.21,7.21,16.58,16.58,0,0,1-4.35,4.5,21.59,21.59,0,0,1-4.95,2.55,21.35,21.35,0,0,1-4.72,1.11c-1.49.15-2.75.23-3.74.23H271.68V287.4h14.59a27.41,27.41,0,0,1,10.35,1.72,16.59,16.59,0,0,1,6.74,4.95,20.55,20.55,0,0,1,3.79,7.95,45.21,45.21,0,0,1,1.17,10.77"></path><path d="M285.32,348.66H260.53v-71h24.79c10.82,0,19.31,2.82,25.21,8.4s8.94,14.16,8.94,25.46a56.56,56.56,0,0,1-2,15.62,30,30,0,0,1-6.21,11.71,27.08,27.08,0,0,1-10.76,7.3,42.43,42.43,0,0,1-15.21,2.48m-23.4-1.38h23.4A41.23,41.23,0,0,0,300,344.89,25.63,25.63,0,0,0,310.25,338a28.55,28.55,0,0,0,5.93-11.17,55.74,55.74,0,0,0,1.91-15.24c0-10.91-2.86-19.13-8.51-24.46s-13.8-8-24.26-8h-23.4Zm24.17-7.65H271V286.71h15.28a28.15,28.15,0,0,1,10.61,1.77,17.37,17.37,0,0,1,7,5.15,21.14,21.14,0,0,1,3.91,8.22,45.64,45.64,0,0,1,1.2,10.94,39.06,39.06,0,0,1-1.29,10.75,26.3,26.3,0,0,1-3.29,7.4,17.37,17.37,0,0,1-4.54,4.68,22.14,22.14,0,0,1-10,3.78c-1.52.15-2.8.23-3.82.23m-13.72-1.38h13.72c1,0,2.21-.08,3.67-.23a20.33,20.33,0,0,0,4.56-1.07,21,21,0,0,0,4.79-2.47,16.07,16.07,0,0,0,4.17-4.31,24.87,24.87,0,0,0,3.11-7,37.77,37.77,0,0,0,1.24-10.36,44.33,44.33,0,0,0-1.16-10.6,19.63,19.63,0,0,0-3.65-7.69,15.91,15.91,0,0,0-6.47-4.74,26.63,26.63,0,0,0-10.08-1.66h-13.9Z"></path><rect x="349.4" y="278.38" width="10.46" height="69.59"></rect><path d="M360.54,348.66H348.7v-71h11.84Zm-10.45-1.38h9.07V279.07h-9.07Z"></path><path d="M448.82,287.89a30.86,30.86,0,0,0-10.45-8.1,36.27,36.27,0,0,0-29.07,0,30.77,30.77,0,0,0-10.45,8.1,34.64,34.64,0,0,0-6.29,11.65,45.49,45.49,0,0,0,0,27.26,34.64,34.64,0,0,0,6.29,11.65,30.23,30.23,0,0,0,10.45,8.07,36.94,36.94,0,0,0,29.07,0,30.42,30.42,0,0,0,10.45-8.07,34.77,34.77,0,0,0,6.29-11.64,45.52,45.52,0,0,0,0-27.27,34.82,34.82,0,0,0-6.29-11.65m-2.08,25.28a38.52,38.52,0,0,1-1.32,10,27,27,0,0,1-4.09,8.8,20.87,20.87,0,0,1-7.13,6.24,24,24,0,0,1-20.74,0,20.84,20.84,0,0,1-7.12-6.24,27.23,27.23,0,0,1-4.1-8.8,38.78,38.78,0,0,1,0-20,27.13,27.13,0,0,1,4.1-8.8,20.81,20.81,0,0,1,7.13-6.25,24,24,0,0,1,20.73,0,21,21,0,0,1,7.13,6.25,26.91,26.91,0,0,1,4.09,8.8,38.45,38.45,0,0,1,1.32,10"></path><path d="M423.84,350.19A34.27,34.27,0,0,1,409,347.14a31,31,0,0,1-10.7-8.25A35.27,35.27,0,0,1,391.9,327a46.24,46.24,0,0,1,0-27.68,35.36,35.36,0,0,1,6.41-11.88A31.51,31.51,0,0,1,409,279.16a37,37,0,0,1,29.67,0,31.61,31.61,0,0,1,10.69,8.29,35.62,35.62,0,0,1,6.41,11.88,46.27,46.27,0,0,1,0,27.69,35.57,35.57,0,0,1-6.41,11.87,31.08,31.08,0,0,1-10.7,8.25,34.29,34.29,0,0,1-14.82,3.05m0-72.75a32.4,32.4,0,0,0-14.24,3,30,30,0,0,0-10.22,7.93,33.75,33.75,0,0,0-6.16,11.41,44.74,44.74,0,0,0,0,26.84A33.89,33.89,0,0,0,399.38,338a29.64,29.64,0,0,0,10.22,7.88,36.16,36.16,0,0,0,28.47,0A29.64,29.64,0,0,0,448.29,338a34.12,34.12,0,0,0,6.16-11.41,45,45,0,0,0,0-26.85,33.93,33.93,0,0,0-6.16-11.41,30.21,30.21,0,0,0-10.22-7.93,32.39,32.39,0,0,0-14.23-3m0,63.82a22.2,22.2,0,0,1-10.71-2.44,21.57,21.57,0,0,1-7.35-6.44,27.79,27.79,0,0,1-4.2-9,39.3,39.3,0,0,1,0-20.35,27.59,27.59,0,0,1,4.2-9,21.65,21.65,0,0,1,7.36-6.45,24.7,24.7,0,0,1,21.39,0,21.42,21.42,0,0,1,7.36,6.44,27.79,27.79,0,0,1,4.2,9,39.3,39.3,0,0,1,0,20.35,27.65,27.65,0,0,1-4.2,9,21.44,21.44,0,0,1-7.36,6.45,22.12,22.12,0,0,1-10.69,2.44m0-54.79a20.87,20.87,0,0,0-10,2.27,20.11,20.11,0,0,0-6.89,6,26.48,26.48,0,0,0-4,8.58,38,38,0,0,0,0,19.63,26.59,26.59,0,0,0,4,8.58,20.28,20.28,0,0,0,6.89,6,23.25,23.25,0,0,0,20.08,0,20.09,20.09,0,0,0,6.89-6,26.4,26.4,0,0,0,4-8.58,38,38,0,0,0,0-19.63,26.2,26.2,0,0,0-4-8.58,20.13,20.13,0,0,0-6.89-6,20.78,20.78,0,0,0-10-2.27"></path><polygon points="513.27 286.93 505.39 286.93 505.39 307.85 484.57 307.85 484.57 315.73 505.39 315.73 505.39 336.65 513.27 336.65 513.27 315.73 534.1 315.73 534.1 307.85 513.27 307.85 513.27 286.93"></polygon><path d="M514,337.34H504.7V316.42H483.88v-9.27H504.7V286.24H514v20.91h20.83v9.27H514ZM506.08,336h6.5V315H533.4v-6.49H512.58V287.62h-6.5v20.92H485.26V315h20.82Z"></path><polygon points="587.86 336.29 568.77 278.38 557.55 278.38 581.85 347.5 582.01 347.97 593.31 347.97 618.07 278.38 607.13 278.38 587.86 336.29"></polygon><path d="M593.8,348.66H581.52l-.32-.93-24.62-70h12.69l18.59,56.4,18.77-56.4h12.42Zm-11.29-1.38h10.31l24.27-68.21h-9.46l-19.78,59.42-19.58-59.42h-9.74Z"></path><rect x="644.58" y="278.38" width="10.46" height="69.59"></rect><path d="M655.73,348.66H643.88v-71h11.85Zm-10.46-1.38h9.07V279.07h-9.07Z"></path><path d="M713.57,278.38h-24.1V348h24.1a41.7,41.7,0,0,0,15-2.44A26.41,26.41,0,0,0,739,338.42,29.39,29.39,0,0,0,745.09,327,56,56,0,0,0,747,311.55c0-11.1-2.93-19.5-8.72-25s-14.1-8.21-24.74-8.21m4.51,60.33c-1.49.15-2.75.23-3.75.23h-14.4V287.4h14.6a27.39,27.39,0,0,1,10.34,1.72,16.59,16.59,0,0,1,6.74,4.95A20.55,20.55,0,0,1,735.4,302a45.67,45.67,0,0,1,1.17,10.77,38.3,38.3,0,0,1-1.26,10.55,25.55,25.55,0,0,1-3.21,7.21,16.58,16.58,0,0,1-4.35,4.5,21.79,21.79,0,0,1-5,2.55,21.35,21.35,0,0,1-4.72,1.11"></path><path d="M713.57,348.66H688.78v-71h24.79c10.82,0,19.31,2.82,25.21,8.4s8.94,14.16,8.94,25.46a56.61,56.61,0,0,1-2,15.62,30,30,0,0,1-6.21,11.71,27.22,27.22,0,0,1-10.76,7.3,42.43,42.43,0,0,1-15.21,2.48m-23.41-1.38h23.41a41.23,41.23,0,0,0,14.71-2.39A25.74,25.74,0,0,0,738.5,338a28.41,28.41,0,0,0,5.92-11.17,55.44,55.44,0,0,0,1.92-15.24c0-10.9-2.86-19.13-8.51-24.46s-13.8-8-24.26-8H690.16Zm24.17-7.65H699.24V286.71h15.29a28.13,28.13,0,0,1,10.6,1.77,17.3,17.3,0,0,1,7,5.16,21.25,21.25,0,0,1,3.92,8.21,46.11,46.11,0,0,1,1.19,10.94A39,39,0,0,1,736,323.54a26.33,26.33,0,0,1-3.29,7.4,17.37,17.37,0,0,1-4.54,4.68,22.23,22.23,0,0,1-5.12,2.63,21.83,21.83,0,0,1-4.86,1.15h0c-1.52.15-2.8.23-3.83.23m-13.71-1.38h13.71c1,0,2.21-.08,3.68-.23a20.33,20.33,0,0,0,4.56-1.07,21,21,0,0,0,4.79-2.47,16.08,16.08,0,0,0,4.17-4.31,24.87,24.87,0,0,0,3.11-7,37.72,37.72,0,0,0,1.24-10.36,44.36,44.36,0,0,0-1.16-10.61,19.65,19.65,0,0,0-3.65-7.68,15.91,15.91,0,0,0-6.47-4.74,26.57,26.57,0,0,0-10.07-1.66H700.62Z"></path><polygon points="787.72 316.73 823.16 316.73 823.16 307.7 787.72 307.7 787.72 287.4 825.74 287.4 825.74 278.38 777.26 278.38 777.26 347.97 826.03 347.97 826.03 338.94 787.72 338.94 787.72 316.73"></polygon><path d="M826.72,348.66H776.57v-71h49.86V288.1h-38V307h35.44v10.4H788.41v20.83h38.31ZM778,347.28h47.37v-7.65H787V316h35.44V308.4H787V286.71h38v-7.64H778Z"></path><path d="M917,299.54h0a34.9,34.9,0,0,0-6.29-11.65,30.81,30.81,0,0,0-10.46-8.1,36.27,36.27,0,0,0-29.07,0,30.86,30.86,0,0,0-10.45,8.1,34.9,34.9,0,0,0-6.29,11.65,45.73,45.73,0,0,0,0,27.27,34.85,34.85,0,0,0,6.29,11.64,30.36,30.36,0,0,0,10.46,8.07,36.91,36.91,0,0,0,29.06,0,30.36,30.36,0,0,0,10.46-8.07A34.8,34.8,0,0,0,917,326.8a45.7,45.7,0,0,0,0-27.26m-8.37,13.63a39,39,0,0,1-1.32,10,27.13,27.13,0,0,1-4.1,8.8,20.84,20.84,0,0,1-7.12,6.24,24,24,0,0,1-20.74,0,20.75,20.75,0,0,1-7.12-6.24,27,27,0,0,1-4.1-8.8,38.78,38.78,0,0,1,0-20,26.73,26.73,0,0,1,4.1-8.8,20.88,20.88,0,0,1,7.12-6.25,24.06,24.06,0,0,1,20.74,0,21,21,0,0,1,7.12,6.25,27.13,27.13,0,0,1,4.1,8.8,38.88,38.88,0,0,1,1.32,10"></path><path d="M885.71,350.19a34.34,34.34,0,0,1-14.83-3.05,31,31,0,0,1-10.69-8.25A35.5,35.5,0,0,1,853.77,327a46.48,46.48,0,0,1,0-27.69,35.55,35.55,0,0,1,6.42-11.88,31.57,31.57,0,0,1,10.68-8.29,37.07,37.07,0,0,1,29.68,0,31.57,31.57,0,0,1,10.68,8.29,35.64,35.64,0,0,1,6.42,11.88h0a46.44,46.44,0,0,1,0,27.68,35.55,35.55,0,0,1-6.42,11.88,31,31,0,0,1-10.69,8.25,34.34,34.34,0,0,1-14.83,3.05m0-72.75a32.33,32.33,0,0,0-14.23,3,30,30,0,0,0-10.22,7.93,34,34,0,0,0-6.17,11.41,45,45,0,0,0,0,26.85A34,34,0,0,0,861.26,338a29.52,29.52,0,0,0,10.22,7.88,36.13,36.13,0,0,0,28.46,0A29.52,29.52,0,0,0,910.16,338a33.9,33.9,0,0,0,6.17-11.42,45,45,0,0,0,0-26.84,34.09,34.09,0,0,0-6.17-11.42,30.11,30.11,0,0,0-10.22-7.92,32.39,32.39,0,0,0-14.23-3m0,63.82a22.14,22.14,0,0,1-10.7-2.44,21.53,21.53,0,0,1-7.36-6.45,27.85,27.85,0,0,1-4.2-9,39.3,39.3,0,0,1,0-20.35,27.79,27.79,0,0,1,4.2-9,21.65,21.65,0,0,1,7.36-6.45,24.73,24.73,0,0,1,21.4,0,21.48,21.48,0,0,1,7.35,6.44,27.81,27.81,0,0,1,4.21,9,39.3,39.3,0,0,1,0,20.35,27.87,27.87,0,0,1-4.2,9,21.53,21.53,0,0,1-7.36,6.45,22.19,22.19,0,0,1-10.7,2.44m0-54.79a20.8,20.8,0,0,0-10,2.27,20.22,20.22,0,0,0-6.89,6,26.18,26.18,0,0,0-4,8.58,38,38,0,0,0,0,19.63,26.18,26.18,0,0,0,4,8.58,20.18,20.18,0,0,0,6.89,6,23.29,23.29,0,0,0,20.08,0,20.32,20.32,0,0,0,6.89-6,26.28,26.28,0,0,0,4-8.58,38,38,0,0,0,0-19.64,26.43,26.43,0,0,0-4-8.57,20.32,20.32,0,0,0-6.89-6,20.8,20.8,0,0,0-10-2.27"></path></g>
+  </symbol>
+</svg>
+</body></html>

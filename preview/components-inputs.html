@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Form inputs</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .field { display:flex; flex-direction:column; gap:6px; margin-top:14px; }
+  .field label {
+    font-family: var(--font-body); font-size:12px; letter-spacing:0.04em;
+    text-transform:uppercase; color: var(--fg-muted); font-weight:500;
+  }
+  .input, .textarea, .select {
+    font-family: var(--font-body); font-size:15px; color: var(--fg);
+    padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: #fff; width: 100%; box-sizing: border-box;
+    transition: border-color var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--fg-subtle); }
+  .input:focus, .textarea:focus, .select:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(193,39,45,0.20);
+  }
+  .input--error { border-color: var(--accent); }
+  .input--disabled { background: var(--bg-subtle); color: var(--fg-subtle); cursor: not-allowed; }
+  .textarea { resize: none; min-height: 52px; }
+  .helper { font-family: var(--font-body); font-size:11px; color: var(--fg-subtle); margin-top: 2px; }
+  .helper--error { color: var(--accent); font-weight:500; }
+
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .group-label {
+    font-family: var(--font-body); font-size:10px; font-weight:500;
+    letter-spacing:0.06em; text-transform:uppercase; color: var(--fg-subtle);
+    margin: 22px 0 -4px;
+  }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label">Form fields · rest / focus / error / disabled</div>
+
+  <div class="row">
+    <div class="field"><label>Name</label><input class="input" value="Jordan Rivers" /></div>
+    <div class="field"><label>Email</label><input class="input" value="jordan@example.com" /></div>
+  </div>
+  <div class="field"><label>Project type</label>
+    <select class="select"><option>Home theater</option></select>
+  </div>
+  <div class="field"><label>Tell us about your project</label>
+    <textarea class="textarea">New build, ~6,500 sqft, Asheville.</textarea>
+  </div>
+
+  <div class="group-label">Focus + Error + Disabled</div>
+  <div class="row">
+    <div class="field">
+      <label>Focus state</label>
+      <input class="input" style="border-color: var(--accent); box-shadow: 0 0 0 3px rgba(193,39,45,0.20);" value="In focus" />
+      <span class="helper">Fusion Red 3px glow at 20%</span>
+    </div>
+    <div class="field">
+      <label>Error state</label>
+      <input class="input input--error" value="not-an-email" />
+      <span class="helper helper--error">Enter a valid email address.</span>
+    </div>
+  </div>
+  <div class="field">
+    <label>Disabled</label>
+    <input class="input input--disabled" value="Read-only field" disabled />
+    <span class="helper">Background tinted to <code style="font-family:ui-monospace,Menlo,monospace;">--bg-subtle</code></span>
+  </div>
+</div>
+</body></html>

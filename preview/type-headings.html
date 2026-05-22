@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Type — headings</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .h2 {
+    font-family: var(--font-heading); font-weight:700;
+    font-size: var(--fs-h2); line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-heading); margin:0;
+  }
+  .h3 {
+    font-family: var(--font-heading); font-weight:700;
+    font-size: var(--fs-h3); line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-heading); margin:18px 0 0;
+  }
+  .subhead {
+    font-family: var(--font-display); font-weight:400;
+    font-size: var(--fs-h4); line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-display); margin:14px 0 0; color: var(--fg-muted);
+  }
+  .specs {
+    margin-top:18px; display:grid; grid-template-columns: repeat(3,1fr); gap:8px;
+    font-family: var(--font-body); font-size:10.5px; color: var(--fg-muted);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label">H2 / H3 Mona Sans Bold · Subhead Noto Serif</div>
+  <p class="h2">Designed for the long haul</p>
+  <p class="h3">Home theater, built in</p>
+  <p class="subhead">A quiet partnership with builders, architects, and homeowners.</p>
+  <div class="specs"><span>H2 · 48 / 1.20</span><span>H3 · 36 / 1.20</span><span>Subhead · 24 serif</span></div>
+</div>
+</body></html>

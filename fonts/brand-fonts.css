@@ -1,0 +1,59 @@
+/* Fusion brand fonts — per Brand Guidelines v1 (10.14.2025)
+ *
+ *   HEADLINE                  →  Mona Sans Bold (700)
+ *   SUBHEAD / PULL QUOTE      →  Noto Serif Regular (400, italic OK)
+ *   BODY / UI / PARAGRAPH     →  League Spartan Regular (400)
+ *
+ * All three families ship as variable fonts (TTF, self-hosted).
+ * No external (Google Fonts) dependency.
+ */
+
+/* ---------- League Spartan (BODY) ---------- */
+@font-face {
+  font-family: "League Spartan";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("LeagueSpartan-VF.ttf") format("truetype-variations"),
+       url("LeagueSpartan-VF.ttf") format("truetype");
+}
+
+/* ---------- Mona Sans (HEADLINE) ---------- */
+@font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url("MonaSans-VF.ttf") format("truetype-variations"),
+       url("MonaSans-VF.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Mona Sans";
+  font-style: italic;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url("MonaSans-Italic-VF.ttf") format("truetype-variations"),
+       url("MonaSans-Italic-VF.ttf") format("truetype");
+}
+
+/* ---------- Noto Serif (DISPLAY / SUBHEAD / QUOTE) ---------- */
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  src: url("NotoSerif-VF.ttf") format("truetype-variations"),
+       url("NotoSerif-VF.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Noto Serif";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  src: url("NotoSerif-Italic-VF.ttf") format("truetype-variations"),
+       url("NotoSerif-Italic-VF.ttf") format("truetype");
+}

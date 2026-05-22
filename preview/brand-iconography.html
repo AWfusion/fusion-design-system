@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Iconography</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  .lead { font-family: var(--font-body); font-size:13px; line-height:1.55; color: var(--fg-muted); margin: 8px 0 14px; }
+  .lead b { color: var(--fg); font-weight:600; }
+
+  .group { margin-top: 18px; }
+  .group-head {
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .group-title {
+    font-family: var(--font-heading); font-weight:700; font-size: 14px;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg);
+  }
+  .group-count {
+    font-family: ui-monospace,"SF Mono",Menlo,monospace; font-size: 11px; color: var(--fg-subtle);
+  }
+  .grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 14px;
+  }
+  .icon {
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding: 14px 8px; background:#FFFFFF; border:1px solid var(--border);
+    border-radius: 8px; color: var(--fg-muted);
+    transition: color 120ms cubic-bezier(.2,.8,.2,1), border-color 120ms cubic-bezier(.2,.8,.2,1);
+  }
+  .icon:hover { color: var(--accent); border-color: var(--accent); }
+  .icon img { width: 44px; height: 44px; display:block; }
+  .icon-name {
+    font-family: var(--font-body); font-size: 10px;
+    color: var(--fg-subtle); letter-spacing: 0.04em; text-align:center;
+  }
+
+  .scale-row {
+    display:flex; gap:18px; align-items:center;
+    margin-top: 6px; padding: 16px 0;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .scale-item { display:flex; flex-direction:column; align-items:center; gap:6px; color: var(--fg-muted); }
+  .scale-item img { display:block; }
+  .s-16 { width:16px; height:16px; }
+  .s-20 { width:20px; height:20px; }
+  .s-24 { width:24px; height:24px; }
+  .s-32 { width:32px; height:32px; }
+  .s-48 { width:48px; height:48px; }
+  .scale-meta { font-family: ui-monospace,"SF Mono",Menlo,monospace; font-size:10px; color:var(--fg-subtle); }
+  .red { color: var(--accent) !important; }
+
+  .meta { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--font-body); font-size: 11px; color: var(--fg-muted); line-height:1.7; }
+  .meta b { color: var(--fg); font-weight:600; }
+  .meta code { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; background:#F4F4F5; padding:1px 4px; border-radius:3px; }
+</style>
+</head><body>
+<div class="card">
+  <div class="card-label">Iconography · outline-style</div>
+  <p class="lead">Per brand guide p.32: <b>thin, clean lines and outline-style icons</b> that align with the brand's modern, tech-forward aesthetic. Six categories communicate professionalism and clarity across <b>social media, marketing materials, website, and advertising</b>.</p>
+
+  <div class="scale-row">
+    <div class="scale-item"><img class="s-16" src="../assets/icons/residential/theater.svg" alt=""><div class="scale-meta">16</div></div>
+    <div class="scale-item"><img class="s-20" src="../assets/icons/residential/theater.svg" alt=""><div class="scale-meta">20</div></div>
+    <div class="scale-item"><img class="s-24" src="../assets/icons/residential/theater.svg" alt=""><div class="scale-meta">24</div></div>
+    <div class="scale-item"><img class="s-32" src="../assets/icons/residential/theater.svg" alt=""><div class="scale-meta">32</div></div>
+    <div class="scale-item"><img class="s-48" src="../assets/icons/residential/theater.svg" alt=""><div class="scale-meta">48</div></div>
+    <div class="scale-item red"><img class="s-48" src="../assets/icons/residential/theater.svg" alt=""><div class="scale-meta">accent</div></div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><div class="group-title">Contact</div><div class="group-count">24 icons</div></div>
+    <div class="grid">
+      <div class="icon"><img src="../assets/icons/contact/phone.svg" alt=""><div class="icon-name">Phone</div></div>
+      <div class="icon"><img src="../assets/icons/contact/cellphone.svg" alt=""><div class="icon-name">Cell</div></div>
+      <div class="icon"><img src="../assets/icons/contact/email.svg" alt=""><div class="icon-name">Email</div></div>
+      <div class="icon"><img src="../assets/icons/contact/at.svg" alt=""><div class="icon-name">At</div></div>
+      <div class="icon"><img src="../assets/icons/contact/mail.svg" alt=""><div class="icon-name">Mail</div></div>
+      <div class="icon"><img src="../assets/icons/contact/mailing.svg" alt=""><div class="icon-name">Mailing</div></div>
+      <div class="icon"><img src="../assets/icons/contact/location.svg" alt=""><div class="icon-name">Location</div></div>
+      <div class="icon"><img src="../assets/icons/contact/location-2.svg" alt=""><div class="icon-name">Location 2</div></div>
+      <div class="icon"><img src="../assets/icons/contact/location-3.svg" alt=""><div class="icon-name">Location 3</div></div>
+      <div class="icon"><img src="../assets/icons/contact/map.svg" alt=""><div class="icon-name">Map</div></div>
+      <div class="icon"><img src="../assets/icons/contact/calendar.svg" alt=""><div class="icon-name">Calendar</div></div>
+      <div class="icon"><img src="../assets/icons/contact/time.svg" alt=""><div class="icon-name">Time</div></div>
+      <div class="icon"><img src="../assets/icons/contact/24hr.svg" alt=""><div class="icon-name">24 hr</div></div>
+      <div class="icon"><img src="../assets/icons/contact/messaging.svg" alt=""><div class="icon-name">Message</div></div>
+      <div class="icon"><img src="../assets/icons/contact/messaging-2.svg" alt=""><div class="icon-name">Message 2</div></div>
+      <div class="icon"><img src="../assets/icons/contact/web.svg" alt=""><div class="icon-name">Web</div></div>
+      <div class="icon"><img src="../assets/icons/contact/website.svg" alt=""><div class="icon-name">Website</div></div>
+      <div class="icon"><img src="../assets/icons/contact/website-2.svg" alt=""><div class="icon-name">Website 2</div></div>
+      <div class="icon"><img src="../assets/icons/contact/newsletter.svg" alt=""><div class="icon-name">Newsletter</div></div>
+      <div class="icon"><img src="../assets/icons/contact/customer-service.svg" alt=""><div class="icon-name">Service</div></div>
+      <div class="icon"><img src="../assets/icons/contact/service.svg" alt=""><div class="icon-name">Service 2</div></div>
+      <div class="icon"><img src="../assets/icons/contact/person.svg" alt=""><div class="icon-name">Person</div></div>
+      <div class="icon"><img src="../assets/icons/contact/faq.svg" alt=""><div class="icon-name">FAQ</div></div>
+      <div class="icon"><img src="../assets/icons/contact/qa.svg" alt=""><div class="icon-name">Q&amp;A</div></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><div class="group-title">Service</div><div class="group-count">14 icons</div></div>
+    <div class="grid">
+      <div class="icon"><img src="../assets/icons/service/24-7.svg" alt=""><div class="icon-name">24 / 7</div></div>
+      <div class="icon"><img src="../assets/icons/service/24hr-2.svg" alt=""><div class="icon-name">24 hr</div></div>
+      <div class="icon"><img src="../assets/icons/service/on-site.svg" alt=""><div class="icon-name">On-site</div></div>
+      <div class="icon"><img src="../assets/icons/service/contact-us.svg" alt=""><div class="icon-name">Contact</div></div>
+      <div class="icon"><img src="../assets/icons/service/chat.svg" alt=""><div class="icon-name">Chat</div></div>
+      <div class="icon"><img src="../assets/icons/service/help.svg" alt=""><div class="icon-name">Help</div></div>
+      <div class="icon"><img src="../assets/icons/service/help-2.svg" alt=""><div class="icon-name">Help 2</div></div>
+      <div class="icon"><img src="../assets/icons/service/help-3.svg" alt=""><div class="icon-name">Help 3</div></div>
+      <div class="icon"><img src="../assets/icons/service/help-4.svg" alt=""><div class="icon-name">Help 4</div></div>
+      <div class="icon"><img src="../assets/icons/service/troubleshoot.svg" alt=""><div class="icon-name">Trouble</div></div>
+      <div class="icon"><img src="../assets/icons/service/troubleshoot-2.svg" alt=""><div class="icon-name">Trouble 2</div></div>
+      <div class="icon"><img src="../assets/icons/service/checklist.svg" alt=""><div class="icon-name">Checklist</div></div>
+      <div class="icon"><img src="../assets/icons/service/thumbs-up.svg" alt=""><div class="icon-name">Approve</div></div>
+      <div class="icon"><img src="../assets/icons/service/thumbs-up-2.svg" alt=""><div class="icon-name">Approve 2</div></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><div class="group-title">Audio</div><div class="group-count">21 icons</div></div>
+    <div class="grid">
+      <div class="icon"><img src="../assets/icons/audio/amplitude.svg" alt=""><div class="icon-name">Amplitude</div></div>
+      <div class="icon"><img src="../assets/icons/audio/equalizer.svg" alt=""><div class="icon-name">Equalizer</div></div>
+      <div class="icon"><img src="../assets/icons/audio/wavelengths.svg" alt=""><div class="icon-name">Wavelengths</div></div>
+      <div class="icon"><img src="../assets/icons/audio/sound.svg" alt=""><div class="icon-name">Sound</div></div>
+      <div class="icon"><img src="../assets/icons/audio/sound-leveling.svg" alt=""><div class="icon-name">Leveling</div></div>
+      <div class="icon"><img src="../assets/icons/audio/sound-dampening.svg" alt=""><div class="icon-name">Dampening</div></div>
+      <div class="icon"><img src="../assets/icons/audio/speaker-sound.svg" alt=""><div class="icon-name">Speaker</div></div>
+      <div class="icon"><img src="../assets/icons/audio/volume.svg" alt=""><div class="icon-name">Volume</div></div>
+      <div class="icon"><img src="../assets/icons/audio/volume-2.svg" alt=""><div class="icon-name">Volume 2</div></div>
+      <div class="icon"><img src="../assets/icons/audio/mute.svg" alt=""><div class="icon-name">Mute</div></div>
+      <div class="icon"><img src="../assets/icons/audio/play.svg" alt=""><div class="icon-name">Play</div></div>
+      <div class="icon"><img src="../assets/icons/audio/headphones.svg" alt=""><div class="icon-name">Headphones</div></div>
+      <div class="icon"><img src="../assets/icons/audio/listening.svg" alt=""><div class="icon-name">Listening</div></div>
+      <div class="icon"><img src="../assets/icons/audio/microphone.svg" alt=""><div class="icon-name">Mic</div></div>
+      <div class="icon"><img src="../assets/icons/audio/microphone-2.svg" alt=""><div class="icon-name">Mic 2</div></div>
+      <div class="icon"><img src="../assets/icons/audio/music.svg" alt=""><div class="icon-name">Music</div></div>
+      <div class="icon"><img src="../assets/icons/audio/music-phone.svg" alt=""><div class="icon-name">Music · phone</div></div>
+      <div class="icon"><img src="../assets/icons/audio/music-website.svg" alt=""><div class="icon-name">Music · web</div></div>
+      <div class="icon"><img src="../assets/icons/audio/music-website-2.svg" alt=""><div class="icon-name">Music · web 2</div></div>
+      <div class="icon"><img src="../assets/icons/audio/record-player.svg" alt=""><div class="icon-name">Record</div></div>
+      <div class="icon"><img src="../assets/icons/audio/cloud.svg" alt=""><div class="icon-name">Cloud</div></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><div class="group-title">Video</div><div class="group-count">14 icons</div></div>
+    <div class="grid">
+      <div class="icon"><img src="../assets/icons/video/tv.svg" alt=""><div class="icon-name">TV</div></div>
+      <div class="icon"><img src="../assets/icons/video/projector.svg" alt=""><div class="icon-name">Projector</div></div>
+      <div class="icon"><img src="../assets/icons/video/expand-screen.svg" alt=""><div class="icon-name">Expand</div></div>
+      <div class="icon"><img src="../assets/icons/video/camera.svg" alt=""><div class="icon-name">Camera</div></div>
+      <div class="icon"><img src="../assets/icons/video/camera-chat.svg" alt=""><div class="icon-name">Camera chat</div></div>
+      <div class="icon"><img src="../assets/icons/video/clapboard.svg" alt=""><div class="icon-name">Clapboard</div></div>
+      <div class="icon"><img src="../assets/icons/video/movie-reel.svg" alt=""><div class="icon-name">Reel</div></div>
+      <div class="icon"><img src="../assets/icons/video/movie-website.svg" alt=""><div class="icon-name">Movie · web</div></div>
+      <div class="icon"><img src="../assets/icons/video/video-website.svg" alt=""><div class="icon-name">Video · web</div></div>
+      <div class="icon"><img src="../assets/icons/video/play.svg" alt=""><div class="icon-name">Play</div></div>
+      <div class="icon"><img src="../assets/icons/video/play-2.svg" alt=""><div class="icon-name">Play 2</div></div>
+      <div class="icon"><img src="../assets/icons/video/pause.svg" alt=""><div class="icon-name">Pause</div></div>
+      <div class="icon"><img src="../assets/icons/video/volume.svg" alt=""><div class="icon-name">Volume</div></div>
+      <div class="icon"><img src="../assets/icons/video/watching.svg" alt=""><div class="icon-name">Watching</div></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><div class="group-title">Residential</div><div class="group-count">17 icons</div></div>
+    <div class="grid">
+      <div class="icon"><img src="../assets/icons/residential/theater.svg" alt=""><div class="icon-name">Theater</div></div>
+      <div class="icon"><img src="../assets/icons/residential/lighting.svg" alt=""><div class="icon-name">Lighting</div></div>
+      <div class="icon"><img src="../assets/icons/residential/remote-lighting.svg" alt=""><div class="icon-name">Remote light</div></div>
+      <div class="icon"><img src="../assets/icons/residential/shades.svg" alt=""><div class="icon-name">Shades</div></div>
+      <div class="icon"><img src="../assets/icons/residential/curtains.svg" alt=""><div class="icon-name">Curtains</div></div>
+      <div class="icon"><img src="../assets/icons/residential/speakers.svg" alt=""><div class="icon-name">Speakers</div></div>
+      <div class="icon"><img src="../assets/icons/residential/whole-home-speakers.svg" alt=""><div class="icon-name">Whole-home audio</div></div>
+      <div class="icon"><img src="../assets/icons/residential/whole-home.svg" alt=""><div class="icon-name">Whole home</div></div>
+      <div class="icon"><img src="../assets/icons/residential/wifi-tv.svg" alt=""><div class="icon-name">Wi-Fi TV</div></div>
+      <div class="icon"><img src="../assets/icons/residential/network.svg" alt=""><div class="icon-name">Network</div></div>
+      <div class="icon"><img src="../assets/icons/residential/network-2.svg" alt=""><div class="icon-name">Network 2</div></div>
+      <div class="icon"><img src="../assets/icons/residential/modem.svg" alt=""><div class="icon-name">Modem</div></div>
+      <div class="icon"><img src="../assets/icons/residential/panel.svg" alt=""><div class="icon-name">Panel</div></div>
+      <div class="icon"><img src="../assets/icons/residential/camera.svg" alt=""><div class="icon-name">Camera</div></div>
+      <div class="icon"><img src="../assets/icons/residential/surveillance.svg" alt=""><div class="icon-name">Surveillance</div></div>
+      <div class="icon"><img src="../assets/icons/residential/access-control.svg" alt=""><div class="icon-name">Access</div></div>
+      <div class="icon"><img src="../assets/icons/residential/gate.svg" alt=""><div class="icon-name">Gate</div></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><div class="group-title">Commercial</div><div class="group-count">9 icons</div></div>
+    <div class="grid">
+      <div class="icon"><img src="../assets/icons/commercial/conference.svg" alt=""><div class="icon-name">Conference</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/video-conference.svg" alt=""><div class="icon-name">Video conf</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/projector.svg" alt=""><div class="icon-name">Projector</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/projector-screen.svg" alt=""><div class="icon-name">Screen</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/control-panel.svg" alt=""><div class="icon-name">Control</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/lighting.svg" alt=""><div class="icon-name">Lighting</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/camera.svg" alt=""><div class="icon-name">Camera</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/access-control.svg" alt=""><div class="icon-name">Access</div></div>
+      <div class="icon"><img src="../assets/icons/commercial/key-card.svg" alt=""><div class="icon-name">Key card</div></div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <b>Set:</b> Fusion in-house · 99 icons across Contact · Service · Audio · Video · Residential · Commercial<br>
+    <b>Format:</b> SVG, 72×72 viewBox, single fill = <code>currentColor</code> — color via CSS<br>
+    <b>Sizes:</b> 16 / 20 / 24 / 32 / 48 px · <b>Accent:</b> Fusion Red <code>#C1272D</code> for emphasis only<br>
+    <b>Use:</b> social media, marketing materials, website, advertising (brand guide p.31–33)
+  </div>
+</div>
+</body></html>
